@@ -21,6 +21,7 @@ workflows:
             -framework CoreGraphics \
             -dynamiclib \
             -o MamoballDylib.dylib \
-            src/main.mm
+            src/main.mm \
+            FloatingButton.o
     artifacts:
       - MamoballDylib.dylib
