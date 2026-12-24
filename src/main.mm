@@ -34,6 +34,7 @@ static void* g_KickButtonsLayoutField = NULL;
 static void* g_IbKickField = NULL;
 static void* g_IbPowerKickField = NULL;
 static void* g_OnGamePadElementTouchDownMethod = NULL;
+static void* g_OnPointerDownMethod = NULL;
 static il2cpp_runtime_invoke_t g_il2cpp_runtime_invoke = NULL;
 static il2cpp_field_static_get_value_t g_il2cpp_field_static_get = NULL;
 static il2cpp_field_get_value_t g_il2cpp_field_get = NULL;
@@ -131,6 +132,8 @@ static void ResolveIL2CPPExports() {
             g_InputButtonClass = class_from_name(image, "", "InputButton");
             if (g_InputButtonClass) {
                 LOG("Achou InputButton no assembly %zu", i);
+                g_OnPointerDownMethod = class_get_method(g_InputButtonClass, "OnPointerDown", 0);
+                if (g_OnPointerDownMethod) LOG("OnPointerDown: %p", g_OnPointerDownMethod);
             }
         }
         
@@ -188,9 +191,10 @@ static void ExecuteKickMacro() {
     if (!ib_kick) { LOG("ibKick é NULL"); return; }
     LOG("ibKick (InputButton): %p", ib_kick);
     
-    // 4. Simula toque no ibKick via OnGamePadElementTouchDown
-    if (g_OnGamePadElementTouchDownMethod) {
-        InvokeMethod1Param(gamepad, g_OnGamePadElementTouchDownMethod, ib_kick, "OnGamePadElementTouchDown(ibKick)");
+   // 4. Simula toque no ibKick via OnPointerDown
+    if (g_OnPointerDownMethod) {
+        g_il2cpp_runtime_invoke(g_OnPointerDownMethod, ib_kick, NULL, NULL);
+        LOG("OnPointerDown(ibKick) invocado");
     }
     
     usleep(16000);
@@ -204,8 +208,9 @@ static void ExecuteKickMacro() {
     LOG("ibPowerKick (InputButton): %p", ib_power_kick);
     
     // 6. Simula toque no ibPowerKick
-    if (g_OnGamePadElementTouchDownMethod) {
-        InvokeMethod1Param(gamepad, g_OnGamePadElementTouchDownMethod, ib_power_kick, "OnGamePadElementTouchDown(ibPowerKick)");
+    if (g_OnPointerDownMethod) {
+        g_il2cpp_runtime_invoke(g_OnPointerDownMethod, ib_power_kick, NULL, NULL);
+        LOG("OnPointerDown(ibPowerKick) invocado");
     }
     
     LOG("Macro executado: toque simulado em ibKick -> ibPowerKick");
