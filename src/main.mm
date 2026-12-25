@@ -36,6 +36,7 @@ static void* g_IbPowerKickField = NULL;
 static void* g_OnGamePadElementTouchDownMethod = NULL;
 static void* g_OnPointerDownMethod = NULL;
 static void* g_InputButtonIsPointerDownField = NULL;
+static void* g_OnPointerUpMethod = NULL;
 static il2cpp_runtime_invoke_t g_il2cpp_runtime_invoke = NULL;
 static il2cpp_field_static_get_value_t g_il2cpp_field_static_get = NULL;
 static il2cpp_field_get_value_t g_il2cpp_field_get = NULL;
@@ -136,6 +137,8 @@ static void ResolveIL2CPPExports() {
                 g_OnPointerDownMethod = class_get_method(g_InputButtonClass, "OnPointerDown", 0);
                 if (g_OnPointerDownMethod) LOG("OnPointerDown: %p", g_OnPointerDownMethod);
                 g_InputButtonIsPointerDownField = class_get_field(g_InputButtonClass, "mIsPointerDown");
+                g_OnPointerUpMethod = class_get_method(g_InputButtonClass, "OnPointerUp", 0);
+                if (g_OnPointerUpMethod) LOG("OnPointerUp: %p", g_OnPointerUpMethod);
             }
         }
         
@@ -193,11 +196,11 @@ static void ExecuteKickMacro() {
     if (!ib_kick) { LOG("ibKick é NULL"); return; }
     LOG("ibKick (InputButton): %p", ib_kick);
     
-   // 4. Tap ibKick
-if (g_OnPointerDownMethod) {
+   // 4. Tap ibKick: down -> up
+if (g_OnPointerDownMethod && g_OnPointerUpMethod) {
     g_il2cpp_runtime_invoke(g_OnPointerDownMethod, ib_kick, NULL, NULL);
-    bool falseVal = false;
-    if (g_InputButtonIsPointerDownField) g_il2cpp_field_set(ib_kick, g_InputButtonIsPointerDownField, &falseVal);
+    usleep(10000);
+    g_il2cpp_runtime_invoke(g_OnPointerUpMethod, ib_kick, NULL, NULL);
     LOG("Tap ibKick");
 }
 
@@ -211,11 +214,11 @@ if (g_OnPointerDownMethod) {
     if (!ib_power_kick) { LOG("ibPowerKick é NULL"); return; }
     LOG("ibPowerKick (InputButton): %p", ib_power_kick);
     
-    // 6. Tap ibPowerKick
-if (g_OnPointerDownMethod) {
+    // 6. Tap ibPowerKick: down -> up
+if (g_OnPointerDownMethod && g_OnPointerUpMethod) {
     g_il2cpp_runtime_invoke(g_OnPointerDownMethod, ib_power_kick, NULL, NULL);
-    bool falseVal = false;
-    if (g_InputButtonIsPointerDownField) g_il2cpp_field_set(ib_power_kick, g_InputButtonIsPointerDownField, &falseVal);
+    usleep(10000);
+    g_il2cpp_runtime_invoke(g_OnPointerUpMethod, ib_power_kick, NULL, NULL);
     LOG("Tap ibPowerKick");
 }
     
