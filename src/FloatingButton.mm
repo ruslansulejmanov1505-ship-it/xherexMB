@@ -63,6 +63,7 @@
         [_button addSubview:label];
         
         [_button addTarget:self action:@selector(buttonTapped:) forControlEvents:UIControlEventTouchUpInside];
+        [_button addTarget:self action:@selector(buttonReleased:) forControlEvents:UIControlEventTouchUpOutside | UIControlEventTouchCancel | UIControlEventTouchDragExit];
         [self addSubview:_button];
         
         // Pan gesture para arrastar
@@ -154,4 +155,8 @@
     return YES;
 }
 
+- (void)buttonReleased:(UIButton*)sender {
+    sender.transform = CGAffineTransformIdentity;
+}
+    
 @end
