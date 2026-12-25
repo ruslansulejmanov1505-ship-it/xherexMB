@@ -35,6 +35,7 @@ static void* g_IbKickField = NULL;
 static void* g_IbPowerKickField = NULL;
 static void* g_OnGamePadElementTouchDownMethod = NULL;
 static void* g_OnPointerDownMethod = NULL;
+static void* g_InputButtonIsPointerDownField = NULL;
 static il2cpp_runtime_invoke_t g_il2cpp_runtime_invoke = NULL;
 static il2cpp_field_static_get_value_t g_il2cpp_field_static_get = NULL;
 static il2cpp_field_get_value_t g_il2cpp_field_get = NULL;
@@ -134,6 +135,7 @@ static void ResolveIL2CPPExports() {
                 LOG("Achou InputButton no assembly %zu", i);
                 g_OnPointerDownMethod = class_get_method(g_InputButtonClass, "OnPointerDown", 0);
                 if (g_OnPointerDownMethod) LOG("OnPointerDown: %p", g_OnPointerDownMethod);
+                g_InputButtonIsPointerDownField = class_get_field(g_InputButtonClass, "mIsPointerDown");
             }
         }
         
@@ -191,13 +193,15 @@ static void ExecuteKickMacro() {
     if (!ib_kick) { LOG("ibKick é NULL"); return; }
     LOG("ibKick (InputButton): %p", ib_kick);
     
-   // 4. Simula toque no ibKick via OnPointerDown
-    if (g_OnPointerDownMethod) {
-        g_il2cpp_runtime_invoke(g_OnPointerDownMethod, ib_kick, NULL, NULL);
-        LOG("OnPointerDown(ibKick) invocado");
-    }
-    
-    usleep(16000);
+   // 4. Tap ibKick
+if (g_OnPointerDownMethod) {
+    g_il2cpp_runtime_invoke(g_OnPointerDownMethod, ib_kick, NULL, NULL);
+    bool falseVal = false;
+    if (g_InputButtonIsPointerDownField) g_il2cpp_field_set(ib_kick, g_InputButtonIsPointerDownField, &falseVal);
+    LOG("Tap ibKick");
+}
+
+    usleep(35000);
     
     // 5. Pega ibPowerKick
     if (!g_IbPowerKickField) { LOG("ibPowerKick field não disponível"); return; }
@@ -207,11 +211,13 @@ static void ExecuteKickMacro() {
     if (!ib_power_kick) { LOG("ibPowerKick é NULL"); return; }
     LOG("ibPowerKick (InputButton): %p", ib_power_kick);
     
-    // 6. Simula toque no ibPowerKick
-    if (g_OnPointerDownMethod) {
-        g_il2cpp_runtime_invoke(g_OnPointerDownMethod, ib_power_kick, NULL, NULL);
-        LOG("OnPointerDown(ibPowerKick) invocado");
-    }
+    // 6. Tap ibPowerKick
+if (g_OnPointerDownMethod) {
+    g_il2cpp_runtime_invoke(g_OnPointerDownMethod, ib_power_kick, NULL, NULL);
+    bool falseVal = false;
+    if (g_InputButtonIsPointerDownField) g_il2cpp_field_set(ib_power_kick, g_InputButtonIsPointerDownField, &falseVal);
+    LOG("Tap ibPowerKick");
+}
     
     LOG("Macro executado: toque simulado em ibKick -> ibPowerKick");
 }
